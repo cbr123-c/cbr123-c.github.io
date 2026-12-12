@@ -1,0 +1,214 @@
+/* Blue academic portfolio: research first; supporting material stays compact. */
+:root {
+  --paper: #f3f7fc; --ink: #173552; --muted: #526a82; --accent: #2466a5; --line: #d2deeb;
+  --flow-background: url('assets/backgrounds/jet-flow-pale-blue.png');
+  --flow-opacity: .66;
+  --serif: 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --sans: 'Trebuchet MS', Verdana, sans-serif;
+  --section-light: color-mix(in srgb, var(--accent) 10%, var(--paper));
+  --section-blue: color-mix(in srgb, var(--accent) 20%, var(--paper));
+  --section-line: color-mix(in srgb, var(--accent) 30%, var(--paper));
+  --node-surface: color-mix(in srgb, var(--accent) 6%, var(--paper));
+  --section-inset: 28px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.7 var(--sans); -webkit-font-smoothing: antialiased; isolation: isolate; }
+/* The user's experiment photo becomes a quiet, pale-blue backdrop.
+   A paper veil protects the reading area; the plume remains clearer on the right. */
+body::before {
+  content: ''; position: fixed; inset: 66px 0 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(90deg, rgba(243,247,252,.76) 0%, rgba(243,247,252,.58) 42%, rgba(243,247,252,.16) 100%), var(--flow-background);
+  background-size: cover; background-position: center; background-repeat: no-repeat;
+  opacity: var(--flow-opacity);
+}
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+a { color: var(--accent); text-underline-offset: 4px; }
+a:hover { color: var(--ink); }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+a, summary { -webkit-tap-highlight-color: transparent; }
+.shell { width: min(1040px, calc(100% - 80px)); margin-inline: auto; }
+.skip-link { position: absolute; top: -80px; left: 16px; z-index: 100; padding: 12px; background: var(--ink); color: white; }
+.skip-link:focus { top: 8px; }
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--line); }
+.header-inner { min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.wordmark { font: 700 21px/1.2 var(--serif); color: var(--ink); text-decoration: none; white-space: nowrap; }
+nav { display: flex; gap: 26px; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 600; color: var(--ink); text-decoration: none; }
+.hero { display: flex; align-items: center; justify-content: space-between; gap: 44px; padding: 42px 0 34px; }
+.hero-copy { max-width: 810px; min-width: 0; }
+.name-line { display: flex; align-items: baseline; gap: 8px 18px; flex-wrap: wrap; }
+h1 { font-size: clamp(38px, 4.6vw, 56px); line-height: 1.15; letter-spacing: -1.4px; }
+.name-secondary { font-size: 17px; color: var(--muted); letter-spacing: 2px; }
+.bio { margin-top: 20px; max-width: 780px; font-size: 17px; line-height: 1.75; }
+.biography-note { margin-top: 14px; max-width: 780px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.hero-links { display: flex; flex-wrap: wrap; column-gap: 24px; margin-top: 14px; font-size: 14px; }
+.hero-links a { display: inline-flex; align-items: center; min-height: 40px; overflow-wrap: anywhere; }
+.portrait-block { flex: 0 0 180px; }
+.portrait-block img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 3px; display: block; }
+/* Two blue tints derived from the existing palette, with no white section panels.
+   Translucent surfaces retain the experiment texture; thin blue rules separate
+   sections without raised-card shadows or changing the compact page layout. */
+.section-panel { --line: color-mix(in srgb, var(--accent) 24%, var(--paper)); margin: 22px calc(-1 * var(--section-inset)); padding: 24px var(--section-inset); background: color-mix(in srgb, var(--section-light) 90%, transparent); border: 1px solid var(--section-line); border-top: 2px solid color-mix(in srgb, var(--accent) 55%, var(--paper)); border-radius: 4px; }
+.research-section.section-panel { margin-top: 0; padding-bottom: 4px; }
+.journey-section, .outside-section { background: color-mix(in srgb, var(--section-blue) 93%, transparent); }
+.archive-section.section-panel { padding-block: 0; }
+#project-archive { border-top: 0; }
+.research-section > h2 { font-size: 34px; line-height: 1.2; margin-bottom: 20px; letter-spacing: -.5px; }
+.project { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 30px; border-top: 1px solid var(--line); padding: 26px 0; }
+.project-figure { min-width: 0; align-self: start; }
+.project-image-link { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 4/3; background: white; border: 1px solid var(--line); padding: 8px; }
+.project-image-link:hover { border-color: var(--accent); }
+.project-image-link img { width: 100%; height: 100%; object-fit: contain; }
+#project-circulation-control .project-image-link { aspect-ratio: auto; }
+#project-circulation-control .project-image-link img { height: auto; }
+.project-figure figcaption { color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 8px; }
+.project-body { min-width: 0; }
+.project h3, .publication h3 { font-weight: 700; font-size: 26px; line-height: 1.25; letter-spacing: -.3px; }
+.project h3 a { color: var(--ink); text-decoration: none; }
+.paper-authors { font-size: 13px; color: var(--muted); margin-top: 9px; }
+.paper-meta { font-size: 13px; color: var(--accent); margin-top: 3px; }
+.project-description { font-size: 15px; line-height: 1.75; margin-top: 13px; }
+.project-description strong { font-weight: 700; color: var(--ink); }
+.project-status { color: var(--muted); font-size: 12px; margin-bottom: 7px; }
+.research-details { margin-top: 10px; }
+summary { cursor: pointer; }
+.research-details > summary { color: var(--accent); font-size: 13px; min-height: 40px; padding: 9px 0; }
+.detail-item { padding: 6px 0 8px; font-size: 14px; }
+.detail-item p { color: var(--muted); margin-top: 3px; }
+.project-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; }
+.publication { border-top: 1px solid var(--line); padding: 24px 0; }
+.supporting-section { margin-top: 22px; }
+.supporting-section > h2 { font-size: 26px; line-height: 1.3; margin-bottom: 14px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+/* Journey: compact framed steps, semantic line icons, and a shared blue destination.
+   Keep the existing palette/type; connect card edges instead of crossing the text. */
+.journey-figure { --route-practice: var(--accent); --route-learning: #6685a5; margin: 24px 0; }
+.journey-section .journey-figure { margin: 20px 0 0; }
+.journey-map { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.15fr) minmax(0, 1.45fr); grid-template-rows: auto minmax(136px, auto) auto minmax(136px, auto); column-gap: 24px; row-gap: 10px; isolation: isolate; }
+.journey-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; overflow: visible; pointer-events: none; }
+.journey-connection { fill: none; stroke-width: 1.8; stroke-linecap: round; }
+.journey-connection-practice { stroke: var(--route-practice); }
+.journey-connection-learning { stroke: var(--route-learning); }
+.journey-connection-shared { stroke: var(--ink); stroke-width: 2.2; }
+.journey-route-label { font-size: 10px; font-weight: 600; line-height: 1.4; letter-spacing: 1px; text-transform: uppercase; }
+.journey-route-practice { grid-area: 1 / 1 / 2 / 4; color: var(--route-practice); }
+.journey-route-learning { grid-area: 3 / 1 / 4 / 4; color: var(--route-learning); padding-top: 4px; }
+.journey-node { display: block; min-width: 0; padding: 12px; text-decoration: none; color: var(--ink); background: var(--node-surface); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 3px 10px rgba(23,53,82,.05); }
+.journey-node-flight { grid-area: 2 / 1; }
+.journey-node-build { grid-area: 2 / 2; }
+.journey-node-test { grid-area: 2 / 3; }
+.journey-node-foundations { grid-area: 4 / 1; }
+.journey-node-model { grid-area: 4 / 2; }
+.journey-node-code { grid-area: 4 / 3; }
+.journey-node-integration { grid-area: 2 / 4 / 5 / 5; align-self: center; background: color-mix(in srgb, var(--accent) 24%, var(--paper)); border-color: color-mix(in srgb, var(--accent) 42%, var(--paper)); padding-block: 16px; }
+.journey-node-research { grid-area: 2 / 5 / 5 / 6; align-self: center; padding: 18px 14px; color: white; background: var(--ink); border-color: var(--ink); box-shadow: 0 5px 15px rgba(23,53,82,.13); }
+.journey-node-copy { display: block; }
+.journey-node-meta { display: flex; align-items: center; gap: 7px; color: var(--accent); margin-bottom: 10px; }
+.journey-icon { width: 20px; height: 20px; flex: 0 0 20px; }
+.journey-kind { display: block; font-size: 10px; line-height: 1.3; }
+.journey-learning .journey-node-meta { color: #52708e; }
+.journey-node-title { display: block; font-size: 14px; line-height: 1.35; font-weight: 700; text-wrap: balance; }
+.journey-note { display: block; font-size: 11px; line-height: 1.55; color: var(--muted); margin-top: 7px; }
+.journey-period { display: block; font-size: 10px; line-height: 1.5; color: var(--accent); margin-top: 10px; }
+.journey-node-research .journey-node-title { font: 700 22px/1.2 var(--serif); letter-spacing: -.2px; }
+.journey-node-research .journey-node-meta, .journey-node-research .journey-note { color: #d3e4f5; }
+.journey-node-research .journey-note { font-size: 11px; margin-top: 10px; }
+.journey-node:hover, .journey-node:focus-visible { border-color: var(--accent); box-shadow: 0 5px 14px rgba(23,53,82,.13); }
+.journey-node:hover .journey-node-title, .journey-node:focus-visible .journey-node-title { text-decoration: underline; text-underline-offset: 3px; }
+.journey-node-research:hover, .journey-node-research:focus-visible { color: white; border-color: #a6c8e9; }
+.journey-figure > figcaption { margin-top: 16px; font-size: 11px; color: var(--muted); }
+@media(max-width: 760px) {
+  .journey-map { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); column-gap: 24px; row-gap: 16px; }
+  .journey-route-label { font-size: 9px; letter-spacing: .5px; }
+  .journey-route-practice { grid-area: 1 / 1; }
+  .journey-route-learning { grid-area: 1 / 2; padding: 0; }
+  .journey-node { padding: 11px; }
+  .journey-node-flight { grid-area: 2 / 1; }
+  .journey-node-build { grid-area: 3 / 1; }
+  .journey-node-test { grid-area: 4 / 1; }
+  .journey-node-foundations { grid-area: 2 / 2; }
+  .journey-node-model { grid-area: 3 / 2; }
+  .journey-node-code { grid-area: 4 / 2; }
+  .journey-node-integration { grid-area: 5 / 1 / 6 / 3; justify-self: center; width: min(88%, 290px); margin-top: 14px; padding: 13px 16px; }
+  .journey-node-research { grid-area: 6 / 1 / 7 / 3; justify-self: center; width: min(88%, 290px); padding: 16px; }
+  .journey-node-meta { gap: 6px; margin-bottom: 7px; }
+  .journey-kind { font-size: 9px; }
+  .journey-icon { width: 18px; height: 18px; flex-basis: 18px; }
+  .journey-node-title { font-size: 14px; }
+  .journey-note { margin-top: 5px; line-height: 1.45; }
+  .journey-period { margin-top: 6px; }
+  .journey-node-research .journey-node-title { font-size: 21px; }
+}
+.archive { border-top: 1px solid var(--line); }
+.archive > summary { display: flex; align-items: center; gap: 20px; padding: 18px 0; list-style: none; }
+.archive > summary::-webkit-details-marker { display: none; }
+.archive > summary::marker { content: ''; }
+.archive-label { font: 23px/1.3 var(--serif); }
+.archive-count { font-size: 12px; color: var(--muted); margin-left: auto; white-space: nowrap; }
+.archive-indicator { width: 12px; height: 12px; position: relative; flex: 0 0 12px; margin-left: auto; }
+.archive-count + .archive-indicator { margin-left: 0; }
+.archive-indicator::before, .archive-indicator::after { content: ''; position: absolute; background: var(--accent); }
+.archive-indicator::before { width: 12px; height: 2px; left: 0; top: 5px; }
+.archive-indicator::after { width: 2px; height: 12px; left: 5px; top: 0; }
+.archive[open] > summary .archive-indicator::after { display: none; }
+.archived-project { grid-template-columns: 220px minmax(0, 1fr); }
+.archived-project h3 { font-size: 24px; }
+.skill-row { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 30px; border-top: 1px solid var(--line); padding: 20px 0; }
+.skill-row h3 { font-size: 21px; line-height: 1.4; }
+.skill-row p { font-size: 14px; color: var(--muted); }
+.skill-examples { display: flex; flex-wrap: wrap; gap: 5px 20px; margin-top: 10px; font-size: 12px; }
+/* A compact personal note with two photographs, keeping research first. */
+.outside-section { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: 32px; }
+.outside-copy h2 { font-size: 26px; line-height: 1.3; margin-bottom: 14px; }
+.outside-copy p { font-size: 14px; line-height: 1.75; max-width: 47ch; }
+.outside-copy p + p { margin-top: 10px; color: var(--muted); }
+.outside-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.outside-photo { min-width: 0; }
+.outside-photo a { display: block; border-radius: 4px; }
+.outside-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+.outside-photo figcaption { margin-top: 7px; color: var(--muted); font-size: 12px; line-height: 1.4; }
+.footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding-block: 25px; color: var(--muted); font-size: 12px; }
+.footer a { display: inline-flex; align-items: center; min-height: 40px; overflow-wrap: anywhere; }
+@media(max-width:800px) {
+  :root { --section-inset: 16px; }
+  .shell { width: calc(100% - 48px); }
+  .project { grid-template-columns: 210px minmax(0, 1fr); gap: 24px; }
+  .project h3 { font-size: 24px; }
+  .portrait-block { flex-basis: 145px; }
+  .outside-section { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .outside-copy p { max-width: 65ch; }
+  .outside-gallery { max-width: 560px; }
+}
+@media(max-width:600px) {
+  :root { --section-inset: 10px; }
+  html { scroll-padding-top: 110px; }
+  body::before { inset: 84px 0 0; background-position: 40% center; opacity: .44; }
+  .shell { width: calc(100% - 36px); }
+  .header-inner { flex-wrap: wrap; gap: 2px; padding-top: 12px; }
+  .wordmark { font-size: 20px; }
+  nav { width: 100%; justify-content: space-between; gap: 12px; }
+  nav a { font-size: 12px; }
+  .hero { padding: 28px 0; flex-direction: column; align-items: start; gap: 20px; }
+  h1 { font-size: clamp(32px, 8.5vw, 42px); letter-spacing: -.7px; }
+  .bio { font-size: 16px; margin-top: 18px; }
+  .biography-note { font-size: 13px; }
+  .hero-links { column-gap: 18px; font-size: 13px; margin-top: 10px; }
+  .portrait-block { width: 145px; flex-basis: auto; }
+  .research-section > h2 { font-size: 30px; margin-bottom: 16px; }
+  .project, .archived-project { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 22px 0; }
+  .project-image-link { aspect-ratio: 3/2; max-height: 210px; }
+  .project h3 { font-size: 24px; }
+  .project-description { font-size: 14px; }
+  .paper-meta, .paper-authors { font-size: 12px; }
+  .section-panel { margin-block: 16px; padding-block: 20px; border-radius: 4px; }
+  .outside-gallery { gap: 12px; }
+  .archive-label { font-size: 21px; }
+  .archive > summary { gap: 12px; }
+  .skill-row { grid-template-columns: 1fr; gap: 8px; }
+  .footer { justify-content: start; gap: 0 18px; padding-block: 18px; }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } }
+@media print { body::before { display: none; } .section-panel { box-shadow: none; background: white; } }
